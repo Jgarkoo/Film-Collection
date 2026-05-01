@@ -1,0 +1,23 @@
+.footer-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  min-height: 86px;
+  padding: 20px;
+  border-top: 1px solid #deded5;
+  background: #ffffff;
+  color: #4a4d48;
+  font-weight: 700;
+  a {
+    display: flex;
+    align-items: flex-end;
+    gap: 2px;
+    color: #2f6156;
+    text-decoration: none;
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}

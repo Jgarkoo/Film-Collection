@@ -1,0 +1,45 @@
+<section class="catalog">
+  <div class="catalog-toolbar">
+    <h2>Film Catalog</h2>
+    <label class="search-field">
+      <input
+        appAutoFocus
+        type="search"
+        [ngModel]="searchQuery()"
+        (ngModelChange)="updateSearch($event)"
+        placeholder="Start typing a film title"
+      />
+    </label>
+  </div>
+  @if (filteredFilms().length > 0) {
+    <div class="film-grid">
+      @for (film of filteredFilms(); track film.id) {
+        <article
+          class="film-card"
+          tabindex="0"
+          role="link"
+          [attr.aria-label]="'Open details for ' + film.title"
+          (click)="openFilm(film.id)"
+          (keydown.enter)="openFilm(film.id)"
+          (keydown.space)="openFilm(film.id)"
+        >
+          <img [src]="film.posterUrl" [alt]="film.title + ' poster'" />
+          <div class="film-card-body">
+            <h3>{{ film.title }}</h3>
+            <p>{{ film.year }} · {{ film.genre }}</p>
+            <p class="rating">Rating {{ film.rating }}</p>
+            <button
+              type="button"
+              [class.active]="film.isFavorite"
+              (click)="toggleFavorite($event, film.id)"
+            >
+              {{ film.isFavorite ? 'Remove from favorites' : 'Add to favorites' }}
+            </button>
+          </div>
+        </article>
+      }
+    </div>
+  } @else {
+    <p class="empty-message">Nothing found</p>
+  }
+</section>

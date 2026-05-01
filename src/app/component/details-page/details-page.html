@@ -1,0 +1,34 @@
+@if (loading()) {
+  <section class="missing-film">
+    <h2>Loading film...</h2>
+  </section>
+} @else if (film(); as selectedFilm) {
+  <article class="details">
+    <img [src]="selectedFilm.posterUrl" [alt]="selectedFilm.title + ' poster'" />
+    <div class="details-content">
+      <p class="eyebrow">{{ selectedFilm.genre }}</p>
+      <h2>{{ selectedFilm.title }}</h2>
+      <dl>
+        <div>
+          <dt>Year:</dt>
+          <dd>{{ selectedFilm.year }}</dd>
+        </div>
+        <div>
+          <dt>Rating:</dt>
+          <dd>{{ selectedFilm.rating }}</dd>
+        </div>
+        <div>
+          <dt>Duration:</dt>
+          <dd>{{ selectedFilm.duration | duration }}</dd>
+        </div>
+      </dl>
+      <p class="description">{{ selectedFilm.description }}</p>
+      <button type="button" (click)="goBack()">Back</button>
+    </div>
+  </article>
+} @else {
+  <section class="missing-film">
+    <h2>Film not found</h2>
+    <a routerLink="/">Back to film list</a>
+  </section>
+}

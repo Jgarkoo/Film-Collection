@@ -1,0 +1,17 @@
+.about-page {
+  display: grid;
+  gap: 16px;
+  max-width: 760px;
+  border: 1px solid #deded5;
+  border-radius: 8px;
+  padding: 28px;
+  background: #ffffff;
+  h2 {
+    font-size: 32px;
+  }
+  p {
+    font-size: 18px;
+    line-height: 1.6;
+    color: #454842;
+  }
+}

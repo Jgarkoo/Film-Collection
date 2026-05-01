@@ -1,0 +1,113 @@
+.catalog {
+  display: grid;
+  gap: 24px;
+  .catalog-toolbar {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 20px;
+    h2 {
+      font-size: 32px;
+      line-height: 1.1;
+    }
+    .search-field {
+      display: grid;
+      gap: 8px;
+      width: min(360px, 100%);
+      font-weight: 700;
+      color: #3a3a3a;
+      input {
+        width: 100%;
+        border: 1px solid #c7c7bd;
+        border-radius: 6px;
+        padding: 12px 14px;
+        font: inherit;
+        background: #ffffff;
+      }
+      input:focus {
+        outline: 3px solid #79a7d3;
+        outline-offset: 2px;
+      }
+    }
+  }
+  .film-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 20px;
+
+    .film-card {
+      display: grid;
+      grid-template-rows: auto 1fr;
+      min-height: 100%;
+      overflow: hidden;
+      border: 1px solid #deded5;
+      border-radius: 8px;
+      background: #ffffff;
+      cursor: pointer;
+      transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+      img {
+        width: 100%;
+        aspect-ratio: 2 / 3;
+        object-fit: cover;
+        background: #dddddd;
+      }
+      &:hover,
+      &:focus-visible {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+      }
+      &:focus-visible {
+        outline: 3px solid #79a7d3;
+        outline-offset: 3px;
+      }
+    }
+    .film-card-body {
+      display: grid;
+      gap: 10px;
+      padding: 16px;
+      h3 {
+        font-size: 18px;
+        line-height: 1.25;
+      }
+      p {
+        color: #5f625f;
+      }
+      .rating {
+        font-weight: 700;
+        color: #202020;
+      }
+      button {
+        align-self: end;
+        border: 1px solid #2f6156;
+        border-radius: 6px;
+        padding: 10px 12px;
+        font: inherit;
+        font-weight: 700;
+        color: #2f6156;
+        background: #ffffff;
+        cursor: pointer;
+      }
+      button.active,
+      button:hover {
+        color: #ffffff;
+        background: #2f6156;
+      }
+    }
+  }
+  .empty-message {
+    padding: 40px;
+    border: 1px dashed #b7b7ad;
+    border-radius: 8px;
+    text-align: center;
+    color: #5f625f;
+    background: #ffffff;
+  }
+}
+@media (max-width: 680px) {
+  .catalog-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}
