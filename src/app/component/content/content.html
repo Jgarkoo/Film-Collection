@@ -24,17 +24,22 @@
           (keydown.space)="openFilm(film.id)"
         >
           <img [src]="film.posterUrl" [alt]="film.title + ' poster'" />
+          <div class="svg-Of-Star"
+               [class.active]="film.isFavorite"
+               (click)="toggleFavorite($event, film.id)">
+            <svg viewBox="0 0 24 24" width="30" height="30" class="star">
+              <path d="M12 2 L15.09 8.26 L22 9.27
+              L17 14.14 L18.18 21.02
+              L12 17.77 L5.82 21.02
+              L7 14.14 L2 9.27
+              L8.91 8.26 Z"
+              />
+            </svg>
+          </div>
           <div class="film-card-body">
             <h3>{{ film.title }}</h3>
             <p>{{ film.year }} · {{ film.genre }}</p>
             <p class="rating">Rating {{ film.rating }}</p>
-            <button
-              type="button"
-              [class.active]="film.isFavorite"
-              (click)="toggleFavorite($event, film.id)"
-            >
-              {{ film.isFavorite ? 'Remove from favorites' : 'Add to favorites' }}
-            </button>
           </div>
         </article>
       }
